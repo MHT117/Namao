@@ -1,0 +1,279 @@
+<Window x:Class="Rill.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:app="clr-namespace:Rill"
+ Title="Namao" Style="{StaticResource BaseWindow}" Width="1190" Height="762" MinWidth="960" MinHeight="565"
+ WindowStartupLocation="CenterScreen" AllowDrop="True" Drop="OnDrop" PreviewKeyDown="Shortcut">
+ <WindowChrome.WindowChrome>
+  <WindowChrome CaptionHeight="54" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Window.Resources>
+  <Style TargetType="ListBoxItem">
+   <Setter Property="Margin" Value="0,1"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#B5C7C3"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ListBoxItem">
+      <Border x:Name="Bg" CornerRadius="7" Background="Transparent" Padding="13,8">
+       <DockPanel>
+        <TextBlock Text="{TemplateBinding Tag}" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,13,0" VerticalAlignment="Center"/>
+        <ContentPresenter/>
+       </DockPanel>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="#152421"/></Trigger>
+       <Trigger Property="IsSelected" Value="True">
+        <Setter TargetName="Bg" Property="Background" Value="#14382B"/>
+        <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="DataGridColumnHeader">
+   <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+   <Setter Property="Background" Value="#101E1C"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="BorderThickness" Value="0,0,0,1"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+   <Setter Property="Padding" Value="10,11"/>
+  </Style>
+  <Style TargetType="DataGridCell">
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+  </Style>
+  <Style x:Key="Cell" TargetType="TextBlock">
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="Margin" Value="10,0"/>
+   <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+  </Style>
+  <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+   <Setter Property="FontFamily" Value="Consolas"/>
+   <Setter Property="Foreground" Value="#7C9B91"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Margin" Value="13,18,0,8"/>
+  </Style>
+  <Style x:Key="ChromeButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Padding" Value="12,8"/><Setter Property="Margin" Value="0"/>
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="12"/>
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+   <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+  </Style>
+ </Window.Resources>
+ <Grid Background="#070F0F">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="202"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border BorderThickness="0,0,1,0" BorderBrush="{StaticResource Line}" Background="#0C1515">
+   <DockPanel Margin="14,0">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,21,0,8">
+     <Border Width="34" Height="34" CornerRadius="9" Background="{StaticResource Accent}">
+      <Path Data="M7,25 L7,9 11,9 21,19 21,8 26,8 26,25 22,25 12,15 12,25 Z" Fill="#06261D"/>
+     </Border>
+     <TextBlock Text="Namao" FontSize="25" Margin="11,-2,0,0" FontWeight="Bold"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,9,0,14">
+     <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Margin="4,0,4,9"/>
+     <Button Click="RainClick" Background="Transparent" BorderBrush="Transparent" Margin="0,0,0,4" ToolTip="Turn the falling symbols on or off">
+      <StackPanel Orientation="Horizontal">
+       <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D5;" VerticalAlignment="Center" Margin="0,0,9,0"/>
+       <TextBlock Text="Code rain"/><TextBlock x:Name="Motion" FontFamily="Consolas" Margin="16,2,0,0" Foreground="{StaticResource Accent}"/>
+      </StackPanel>
+     </Button>
+     <Button Click="SettingsClick" Margin="0" ToolTip="Connections, schedule and browser integration">
+      <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" VerticalAlignment="Center" Margin="0,0,9,0"/> <TextBlock Text="Settings"/></StackPanel>
+     </Button>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel>
+      <TextBlock Style="{StaticResource Heading}" Text="DOWNLOADS"/>
+      <ListBox x:Name="States" BorderThickness="0" Background="Transparent" SelectionChanged="FilterChanged">
+       <ListBoxItem Tag="&#xE71D;" Content="All downloads"/>
+       <ListBoxItem Tag="&#xE896;" Content="In progress"/>
+       <ListBoxItem Tag="&#xE823;" Content="Queued"/>
+       <ListBoxItem Tag="&#xE769;" Content="Paused"/>
+       <ListBoxItem Tag="&#xE930;" Content="Completed"/>
+       <ListBoxItem Tag="&#xEA39;" Content="Failed"/>
+      </ListBox>
+      <TextBlock Style="{StaticResource Heading}" Text="FILE TYPES"/>
+      <ListBox x:Name="Types" BorderThickness="0" Background="Transparent" SelectionChanged="FilterChanged">
+       <ListBoxItem Tag="&#xE8B2;" Content="Video"/><ListBoxItem Tag="&#xE8D6;" Content="Music"/>
+       <ListBoxItem Tag="&#xE8B7;" Content="Archives"/><ListBoxItem Tag="&#xECAA;" Content="Programs"/>
+       <ListBoxItem Tag="&#xE8A5;" Content="Documents"/><ListBoxItem Tag="&#xE91B;" Content="Pictures"/>
+       <ListBoxItem Tag="&#xE712;" Content="Other"/>
+      </ListBox>
+     </StackPanel>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1">
+   <app:CodeRain x:Name="Rain" Opacity=".89"/>
+   <Rectangle IsHitTestVisible="False">
+    <Rectangle.Fill>
+     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#FB070F0F" Offset="0"/><GradientStop Color="#9D070F0F" Offset=".19"/>
+      <GradientStop Color="#08070F0F" Offset=".43"/><GradientStop Color="#08070F0F" Offset=".75"/>
+      <GradientStop Color="#A8070F0F" Offset="1"/>
+     </LinearGradientBrush>
+    </Rectangle.Fill>
+   </Rectangle>
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="26,13,12,0">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+      <Button Style="{StaticResource ChromeButton}" Content="&#xE921;" ToolTip="Minimize" Click="MinimizeClick"/>
+      <Button x:Name="Maximize" Style="{StaticResource ChromeButton}" Content="&#xE922;" ToolTip="Maximize or restore" Click="MaximizeClick"/>
+      <Button Style="{StaticResource ChromeButton}" Content="&#xE8BB;" ToolTip="Close" Click="CloseClick"/>
+     </StackPanel>
+     <Grid Width="218" DockPanel.Dock="Right" Margin="0,0,24,0" WindowChrome.IsHitTestVisibleInChrome="True">
+      <TextBox x:Name="Search" Padding="32,6,8,6" TextChanged="SearchChanged" ToolTip="Search file names and URLs (Ctrl+F)"/>
+      <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Margin="12,0,0,0" Foreground="{StaticResource Muted}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+      <TextBlock Text="Search downloads" Margin="35,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource Muted}">
+       <TextBlock.Style>
+        <Style TargetType="TextBlock">
+         <Setter Property="Visibility" Value="Collapsed"/>
+         <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=Search}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+        </Style>
+       </TextBlock.Style>
+      </TextBlock>
+     </Grid>
+     <StackPanel Orientation="Horizontal">
+      <TextBlock x:Name="Heading" FontSize="26" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <Border Background="#163029" CornerRadius="6" Margin="11,4,0,0" VerticalAlignment="Center" Padding="8,3">
+       <TextBlock x:Name="Count" FontFamily="Consolas" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+      </Border>
+     </StackPanel>
+    </DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="26,22,26,18">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="Queue" Click="QueueClick" MinHeight="40" ToolTip="Stop or start the entire queue"/>
+      <Button Click="AddClick" Style="{StaticResource Primary}" Margin="3,0,0,0" MinHeight="40" Padding="18,7" ToolTip="Add links (Ctrl+N)">
+       <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" Margin="0,0,9,0" VerticalAlignment="Center"/><TextBlock Text="Add links"/></StackPanel>
+      </Button>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Border Background="#103124" Width="40" Height="40" CornerRadius="10">
+       <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{StaticResource Accent}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <StackPanel Margin="12,0,0,0">
+       <TextBlock Text="DOWNLOAD SPEED" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}"/>
+       <TextBlock x:Name="Rate" FontWeight="SemiBold" FontSize="18"/>
+      </StackPanel>
+      <Grid Width="125" Height="32" Margin="20,0,0,0" ToolTip="Recent combined download speed">
+       <Path Data="M0,30 H124 M0,16 H124 M0,2 H124" Stroke="#263C34" StrokeDashArray="2,3"/>
+       <Polyline x:Name="Trace" Stroke="#56EDAA" StrokeThickness="1.6" StrokeLineJoin="Round" />
+      </Grid>
+     </StackPanel>
+    </DockPanel>
+    <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Background="#EE0B1514" Padding="24,12">
+     <DockPanel>
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" ToolTip="Queue details are protected for your Windows account. Downloaded files use normal folder permissions.">
+       <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+       <TextBlock Foreground="#B7D6C7" Text="Encrypted queue" FontSize="13"/>
+      </StackPanel>
+      <Button x:Name="Clear" Content="Clear completed" Padding="7,0" Margin="0,0,14,0" MinHeight="20" FontSize="12" DockPanel.Dock="Right" Click="ClearClick" Background="Transparent" BorderBrush="Transparent" Foreground="{StaticResource Muted}"/>
+      <TextBlock x:Name="Status" Foreground="{StaticResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+     </DockPanel>
+    </Border>
+    <StackPanel DockPanel.Dock="Bottom" x:Name="SelectionTools" Background="#EF071110" Margin="26,0,26,16">
+     <TextBlock x:Name="SelectedInfo" Margin="1,0,0,10" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+     <WrapPanel>
+      <Button x:Name="Resume" Content="Resume" Click="ResumeClick" ToolTip="Resume or retry selected downloads"/>
+      <Button x:Name="Pause" Content="Pause" Click="PauseClick"/>
+      <Button x:Name="First" Content="Move to top" Click="FirstClick"/>
+      <Button x:Name="Details" Content="Details" Click="DetailsClick"/>
+      <Button x:Name="Folder" Content="Show in folder" Click="FolderClick"/>
+      <Button x:Name="Remove" Content="Remove" Foreground="#FF9F9F" Click="RemoveClick"/>
+     </WrapPanel>
+    </StackPanel>
+    <Border Margin="26,0,26,20" CornerRadius="10" BorderThickness="1" BorderBrush="#2A4139" Background="#22040C0B" ClipToBounds="True">
+     <Grid>
+    <DataGrid x:Name="Table" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+     CanUserResizeRows="False" CanUserSortColumns="False" CanUserReorderColumns="False" HeadersVisibility="Column"
+     Background="Transparent" Foreground="{StaticResource Ink}"  BorderThickness="0" BorderBrush="{StaticResource Line}" RowHeight="58" GridLinesVisibility="Horizontal"
+     HorizontalGridLinesBrush="#20302E" RowHeaderWidth="0" SelectionMode="Extended" SelectionUnit="FullRow"
+     SelectionChanged="SelectionChanged">
+     <DataGrid.RowStyle>
+      <Style TargetType="DataGridRow">
+       <EventSetter Event="MouseDoubleClick" Handler="RowDoubleClick"/>
+       <Setter Property="Background" Value="#EE0C1818"/>
+       <Setter Property="ToolTip" Value="{Binding Hint}"/>
+       <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#192D2A"/></Trigger>
+        <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#173E30"/></Trigger>
+       </Style.Triggers>
+      </Style>
+     </DataGrid.RowStyle>
+     <DataGrid.ContextMenu>
+      <ContextMenu>
+       <MenuItem Header="Details / replace link" Click="DetailsClick"/>
+       <MenuItem Header="Show in folder" Click="FolderClick"/>
+       <MenuItem Header="Copy download link" Click="CopyClick"/>
+       <Separator/>
+       <MenuItem Header="Resume or retry" Click="ResumeClick"/>
+       <MenuItem Header="Pause" Click="PauseClick"/>
+       <MenuItem Header="Move to top" Click="FirstClick"/>
+       <MenuItem Header="Download again" Click="AgainClick"/>
+       <Separator/>
+       <MenuItem Header="Remove" Click="RemoveClick"/>
+      </ContextMenu>
+     </DataGrid.ContextMenu>
+     <DataGrid.Columns>
+      <DataGridTemplateColumn Header="File name" Width="2.1*" MinWidth="150">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Style="{StaticResource Cell}"/>
+          <TextBlock Text="{Binding Host}" FontSize="12" Foreground="{StaticResource Muted}" Style="{StaticResource Cell}"/>
+         </StackPanel>
+        </DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+      <DataGridTextColumn Header="Size" Width="100" Binding="{Binding Size}" ElementStyle="{StaticResource Cell}"/>
+      <DataGridTemplateColumn Header="Status" Width="117">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate>
+         <TextBlock Text="{Binding Status}" Style="{StaticResource Cell}" FontWeight="SemiBold" Foreground="{Binding Color}"/>
+        </DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+      <DataGridTemplateColumn Header="Progress" Width="1.1*" MinWidth="105">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate>
+         <StackPanel VerticalAlignment="Center" Margin="9,0,12,0">
+          <TextBlock Text="{Binding Amount}" FontSize="12" Margin="0,0,0,5"/>
+          <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent, Mode=OneWay}" Height="5"
+           Background="#29443D" BorderThickness="0" Foreground="{Binding Color}" IsIndeterminate="{Binding Indeterminate}"/>
+         </StackPanel>
+        </DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+      <DataGridTextColumn Header="Speed" Width="111" Binding="{Binding Speed}" ElementStyle="{StaticResource Cell}"/>
+      <DataGridTextColumn Header="Time left" Width="88" Binding="{Binding Remaining}" ElementStyle="{StaticResource Cell}"/>
+     </DataGrid.Columns>
+    </DataGrid>
+
+      <Grid x:Name="Empty" IsHitTestVisible="False">
+       <Grid.Background><RadialGradientBrush RadiusX=".48" RadiusY=".48">
+        <GradientStop Offset="0" Color="#FF071110"/><GradientStop Offset=".38" Color="#ED071110"/><GradientStop Offset="1" Color="#00071110"/>
+       </RadialGradientBrush></Grid.Background>
+       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,0">
+        <Grid Height="114" Width="208" Margin="0,0,0,16">
+         <Ellipse Width="112" Height="112" Stroke="#235D4A" StrokeDashArray="2 5" StrokeThickness="1.5"/>
+         <Ellipse Width="90" Height="90" Fill="#0B2920" Stroke="#38946F" StrokeThickness="1"/>
+         <Path Stroke="{StaticResource Accent}" StrokeThickness="3.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M104,34 L104,64 M89,50 L104,65 L119,50 M84,65 L84,76 L124,76 L124,65"/>
+         <Path Stroke="#3AA37A" StrokeThickness="2" Data="M12,57 h23 M29,45 h12 M29,69 h12 M173,57 h23 M167,45 h12 M167,69 h12"/>
+        </Grid>
+        <TextBlock x:Name="EmptyTitle" TextAlignment="Center" FontSize="26" FontWeight="SemiBold"/>
+        <TextBlock x:Name="EmptyHint" Margin="0,9,0,0" Foreground="#B6CCC3" TextAlignment="Center" FontSize="15" TextWrapping="Wrap"/>
+       </StackPanel>
+      </Grid>
+     </Grid>
+    </Border>
+   </DockPanel>
+  </Grid>
+ </Grid>
+</Window>

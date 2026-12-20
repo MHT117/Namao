@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Namao</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><h1>Namao</h1><kbd>Alt + Shift + V</kbd></header>
+  <strong id="status" role="status">Starting video controls…</strong>
+  <p id="hint">Use <b>−</b> to minimize. Move the pointer over the video to restore the arrow.</p>
+  <div class="actions">
+    <button id="videoButton" disabled>Stop on this page</button>
+    <button id="find" disabled>Find links</button>
+  </div>
+  <section class="access">
+    <div id="current" hidden>
+      <span id="hostname" dir="ltr"></span>
+      <button id="always" disabled>Always show here</button>
+    </div>
+    <p id="explain">Choose an HTTPS site to enable automatic controls.</p>
+    <details id="accessList">
+      <summary id="siteCount">Automatic sites</summary>
+      <div id="sites"></div>
+    </details>
+  </section>
+  <div id="error" role="alert"></div>
+  <section id="results" hidden>
+    <h2>Links on this page</h2>
+    <input id="search" type="search" aria-label="Filter links" placeholder="Filter by file name or domain">
+    <label><input type="checkbox" id="all"> Select visible links</label>
+    <div id="links"></div>
+    <button id="send" disabled>Send to Namao</button>
+  </section>
+  <footer>Only links you choose go to the desktop app. Quality checks contact YouTube. Downloads contact the file host and any redirects.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

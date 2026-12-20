@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Namao Download Manager",
+  "version": "0.7.1",
+  "description": "Show video controls on YouTube and individual sites you approve. Click Namao for one-time access elsewhere.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA04aUduxQl5xUu2jxDucvE5m3WVaQea7CnfVMJZQuj5OQhe4oSOltayK+FUaoSVCzL/m0EM4ClxY7UGFNnwmIoWmVhsMQrJw7LYD1+hlHeZ/hw0UwP9onjs5ewcjE782p+7+hc3eT0bUhALrgACLoYbWLJGgH6YN4lKVf5BMwuEs4B1G1LBLfcLyC0fULdfP71EDZhK+xmraCIzJHEmxsHis2UgQUnYEzK5nVe6X1s8GvMf/ptOSV7PeKMjUUpmHKeSI3m1JrBC24hHT14V4sas3Oa1PcmFlvvN1V28EdPwtB4iFfmLjiRx3Fp8/pa5/hRGMQ6eofdWG5Ck31L7kGfQIDAQAB",
+  "permissions": ["nativeMessaging", "contextMenus", "activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "incognito": "not_allowed",
+  "icons": { "16": "namao-16.png", "32": "namao-32.png", "48": "namao-48.png", "128": "namao-128.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "background": { "service_worker": "worker.js" },
+  "commands": {
+    "show-video": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Show Namao video controls on this page"
+    }
+  },
+  "action": { "default_title": "Namao Download Manager", "default_popup": "popup.html" }
+}

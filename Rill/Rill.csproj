@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Rill</RootNamespace>
+    <AssemblyName>Namao</AssemblyName>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>Namao.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Rill.DesktopTests"/>
+    <ProjectReference Include="..\Rill.Core\Rill.Core.csproj"/>
+    <Compile Include="..\Protocol.cs" Link="Protocol.cs"/>
+    <Content Include="..\browser\*.js;..\browser\*.html;..\browser\*.css;..\browser\manifest.json;..\browser\namao-*.png" Link="browser\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\.media-cache\media\deno.exe;..\.media-cache\media\yt-dlp_win.zip;..\.media-cache\media\ffmpeg.exe;..\.media-cache\media\ffprobe.exe;..\.media-cache\media\LICENSE;..\.media-cache\media\DENO-LICENSE.md;..\.media-cache\media\YT-DLP-LICENSE.txt" Link="media\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
